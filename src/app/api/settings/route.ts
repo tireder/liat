@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
+import { revalidateSite } from "@/lib/revalidate";
 
 export type SiteSettings = {
     phone: string;
@@ -145,6 +146,7 @@ export async function POST(req: NextRequest) {
             await supabase.from("operating_hours").upsert(hoursUpdates, { onConflict: "day_of_week" });
         }
 
+        revalidateSite();
         return NextResponse.json({ success: true });
     } catch (error) {
         console.error("Error updating settings:", error);

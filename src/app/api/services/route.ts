@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSupabase, Service } from "@/lib/database.types";
+import { revalidateSite } from "@/lib/revalidate";
 
 // GET /api/services - Get all active services
 export async function GET() {
@@ -46,6 +47,7 @@ export async function POST(request: Request) {
 
         if (error) throw error;
 
+        revalidateSite();
         return NextResponse.json(data, { status: 201 });
     } catch (error) {
         console.error("Error creating service:", error);

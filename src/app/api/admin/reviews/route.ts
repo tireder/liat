@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
+import { revalidateSite } from "@/lib/revalidate";
 
 // GET /api/admin/reviews - Get all reviews for moderation
 export async function GET() {
@@ -52,6 +53,7 @@ export async function PUT(request: NextRequest) {
 
         if (error) throw error;
 
+        revalidateSite();
         return NextResponse.json(data);
     } catch (error) {
         console.error("Error updating review:", error);
@@ -77,6 +79,7 @@ export async function DELETE(request: NextRequest) {
 
         if (error) throw error;
 
+        revalidateSite();
         return NextResponse.json({ success: true });
     } catch (error) {
         console.error("Error deleting review:", error);
