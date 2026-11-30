@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
+import { revalidateSite } from "@/lib/revalidate";
 
 // GET /api/admin/services - Get all services for admin
 export async function GET() {
@@ -57,6 +58,7 @@ export async function POST(request: NextRequest) {
             throw error;
         }
 
+        revalidateSite();
         return NextResponse.json(data, { status: 201 });
     } catch (error) {
         console.error("Error creating service:", error);
@@ -99,6 +101,7 @@ export async function PUT(request: NextRequest) {
             throw error;
         }
 
+        revalidateSite();
         return NextResponse.json(data);
     } catch (error) {
         console.error("Error updating service:", error);
@@ -138,6 +141,7 @@ export async function DELETE(request: NextRequest) {
             throw error;
         }
 
+        revalidateSite();
         return NextResponse.json({ success: true });
     } catch (error) {
         console.error("Error deleting service:", error);

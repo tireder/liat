@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { sendSms } from "@/lib/sms4free";
+import { revalidateSite } from "@/lib/revalidate";
 
 // CORS headers for mobile app
 const corsHeaders = {
@@ -188,6 +189,7 @@ export async function POST(
                 // Send SMS notifications
                 sendCourseNotifications(supabase, course, phone, name);
 
+                revalidateSite();
                 return NextResponse.json({
                     success: true,
                     message: "ההרשמה הופעלה מחדש",
@@ -219,6 +221,7 @@ export async function POST(
         // Send SMS notifications
         sendCourseNotifications(supabase, course, phone, name);
 
+        revalidateSite();
         return NextResponse.json({
             success: true,
             registration,
@@ -316,6 +319,7 @@ export async function GET(
 
                 sendCourseNotifications(supabase, course, phone, name);
 
+                revalidateSite();
                 return NextResponse.json({
                     success: true,
                     message: "ההרשמה הופעלה מחדש",
@@ -343,6 +347,7 @@ export async function GET(
 
         sendCourseNotifications(supabase, course, phone, name);
 
+        revalidateSite();
         return NextResponse.json({
             success: true,
             registration,

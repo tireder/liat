@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSupabase } from "@/lib/database.types";
+import { revalidateSite } from "@/lib/revalidate";
 
 // GET /api/courses - Get all active courses with enrollment count
 export async function GET() {
@@ -67,6 +68,7 @@ export async function POST(request: Request) {
 
         if (error) throw error;
 
+        revalidateSite();
         return NextResponse.json(data, { status: 201 });
     } catch (error) {
         console.error("Error creating course:", error);
