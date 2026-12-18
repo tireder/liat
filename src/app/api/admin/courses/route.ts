@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
+import { revalidateSite } from "@/lib/revalidate";
 
 // GET /api/admin/courses - Get all courses with enrollment counts for admin
 export async function GET() {
@@ -91,6 +92,7 @@ export async function POST(request: NextRequest) {
             throw error;
         }
 
+        revalidateSite();
         return NextResponse.json(data, { status: 201 });
     } catch (error) {
         console.error("Error creating course:", error);
@@ -136,6 +138,7 @@ export async function PUT(request: NextRequest) {
             throw error;
         }
 
+        revalidateSite();
         return NextResponse.json(data);
     } catch (error) {
         console.error("Error updating course:", error);
@@ -175,6 +178,7 @@ export async function DELETE(request: NextRequest) {
             throw error;
         }
 
+        revalidateSite();
         return NextResponse.json({ success: true });
     } catch (error) {
         console.error("Error deleting course:", error);

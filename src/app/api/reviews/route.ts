@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
+import { revalidateSite } from "@/lib/revalidate";
 
 // GET /api/reviews - Get public reviews OR submit review (GET for mobile workaround)
 export async function GET(request: NextRequest) {
@@ -64,6 +65,7 @@ export async function GET(request: NextRequest) {
                 .update({ review_token: null })
                 .eq("id", booking.id);
             
+            revalidateSite();
             return NextResponse.json({ success: true, review }, { status: 201 });
         }
         
@@ -173,6 +175,7 @@ export async function POST(request: NextRequest) {
             .update({ review_token: null })
             .eq("id", booking.id);
 
+        revalidateSite();
         return NextResponse.json({ success: true, review }, { status: 201 });
     } catch (error) {
         console.error("Error submitting review:", error);

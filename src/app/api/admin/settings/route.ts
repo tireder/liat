@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
+import { revalidateSite } from "@/lib/revalidate";
 
 // GET /api/admin/settings
 export async function GET() {
@@ -91,6 +92,7 @@ export async function PUT(request: NextRequest) {
             }
         }
 
+        revalidateSite();
         return NextResponse.json({ success: true });
     } catch (error) {
         console.error("Error updating settings:", error);

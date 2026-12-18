@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
+import { revalidateSite } from "@/lib/revalidate";
 
 // GET /api/admin/gallery - Get all gallery images (including inactive)
 export async function GET() {
@@ -83,6 +84,7 @@ export async function POST(request: NextRequest) {
             throw insertError;
         }
 
+        revalidateSite();
         return NextResponse.json(image, { status: 201 });
     } catch (error) {
         console.error("Error uploading image:", error);
@@ -116,6 +118,7 @@ export async function PUT(request: NextRequest) {
 
         if (error) throw error;
 
+        revalidateSite();
         return NextResponse.json(data);
     } catch (error) {
         console.error("Error updating image:", error);
@@ -158,6 +161,7 @@ export async function DELETE(request: NextRequest) {
 
         if (error) throw error;
 
+        revalidateSite();
         return NextResponse.json({ success: true });
     } catch (error) {
         console.error("Error deleting image:", error);
